@@ -1,0 +1,13 @@
+{
+  "name": "Amory AI - استوديو صناعة المحتوى",
+  "short_name": "Amory AI",
+  "description": "مساعدك لصناعة السكريبتات وإدارة المشاهد",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10141c",
+  "theme_color": "#151923",
+  "icons": []
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151923">
+  <meta name="description" content="Amory AI - استوديو صناعة المحتوى">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Amory AI</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">A</div>
+    <div class="brand-copy"><strong>Amory AI</strong><small>استوديو صناعة المحتوى</small></div>
+    <button class="icon-btn" id="installBtn" hidden aria-label="تثبيت التطبيق">⇩</button>
+  </header>
+
+  <main class="container">
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <span class="eyebrow">مساحتك الإبداعية</span>
+        <h1>أهلاً بيك في <em>Amory AI</em></h1>
+        <p>حوّل أفكارك إلى سكريبتات ومشاهد جاهزة للمراجعة والإنتاج.</p>
+        <button class="primary-btn" id="newProjectBtn">＋ مشروع جديد</button>
+      </div>
+      <div class="section-head"><h2>ابدأ من هنا</h2></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-action="idea"><span>✦</span><b>سكريبت من فكرة</b><small>ابدأ بفكرة جديدة</small></button>
+        <button class="quick-card" data-action="edit"><span>✎</span><b>تطوير سكريبت</b><small>اشتغل على نص موجود</small></button>
+        <button class="quick-card" data-action="scenes"><span>▤</span><b>تقسيم مشاهد</b><small>نظّم النص إلى مشاهد</small></button>
+        <button class="quick-card" data-action="projects"><span>▣</span><b>مشاريعي</b><small>ارجع لأعمالك المحفوظة</small></button>
+      </div>
+      <div class="section-head"><h2>مشاريعك</h2><button class="text-btn" id="allProjectsBtn">عرض الكل</button></div>
+      <div id="recentProjects" class="project-list"></div>
+      <p class="empty-note" id="emptyHome">لسه مفيش مشاريع. ابدأ بمشروعك الأول.</p>
+    </section>
+
+    <section id="editorView" class="view">
+      <button class="back-btn" data-view="homeView">‹ رجوع</button>
+      <div class="page-heading"><span class="eyebrow">مساحة العمل</span><h1 id="editorHeading">مشروع جديد</h1></div>
+      <label class="field-label" for="projectName">اسم المشروع</label>
+      <input id="projectName" class="field" maxlength="90" placeholder="مثال: حلقة عن النصب في البيع والشراء">
+      <label class="field-label" for="projectType">نوع العمل</label>
+      <select id="projectType" class="field">
+        <option>فيديو قصير</option><option>حلقة طويلة</option><option>إعلان</option><option>محتوى تعليمي</option><option>بودكاست</option><option>نوع آخر</option>
+      </select>
+      <label class="field-label" for="scriptText">الفكرة أو السكريبت</label>
+      <textarea id="scriptText" class="field script-area" placeholder="اكتب فكرتك هنا، أو الصق السكريبت الذي تريد تطويره..."></textarea>
+      <div class="hint">في النسخة الحالية، تقدر تكتب وتحفظ وتراجع النص. توليد السكريبت بالذكاء الاصطناعي وربط Gemini وHeyGen هنضيفهم في مرحلة لاحقة.</div>
+      <div class="button-row">
+        <button class="secondary-btn" id="splitBtn">تقسيم إلى مشاهد</button>
+        <button class="primary-btn grow" id="saveProjectBtn">حفظ المشروع</button>
+      </div>
+      <section class="scenes-panel" id="scenesPanel" hidden>
+        <div class="section-head"><h2>المشاهد المقترحة</h2><span class="chip">مسودة</span></div>
+        <div id="scenesList"></div>
+      </section>
+    </section>
+
+    <section id="projectsView" class="view">
+      <button class="back-btn" data-view="homeView">‹ رجوع</button>
+      <div class="page-heading"><span class="eyebrow">مكتبتك</span><h1>مشاريعي</h1></div>
+      <div id="allProjects" class="project-list"></div>
+      <p class="empty-note" id="emptyProjects">مشاريعك المحفوظة هتظهر هنا.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item selected" data-view="homeView"><span>⌂</span>الرئيسية</button>
+    <button class="nav-item" data-view="projectsView"><span>▣</span>مشاريعي</button>
+    <button class="nav-item" id="navNew"><span>＋</span>مشروع جديد</button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
